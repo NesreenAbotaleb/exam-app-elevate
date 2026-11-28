@@ -11,7 +11,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/shared/components/ui/tooltip"
-import { useSidebar } from "./sidebar-context"
+import { useSidebar } from "../../../context/global/providers/sidebar-context"
 
 // Active item matches the Figma look: light-blue fill + blue border and text.
 export const sidebarMenuButtonVariants = cva(

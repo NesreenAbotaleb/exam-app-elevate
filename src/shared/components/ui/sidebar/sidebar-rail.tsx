@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "@/shared/lib/utils/tailwind-cn"
 
-import { useSidebar } from "./sidebar-context"
+import { useSidebar } from "../../../context/global/providers/sidebar-context"
 
 export function SidebarRail({
   className,

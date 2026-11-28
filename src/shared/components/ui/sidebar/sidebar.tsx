@@ -10,8 +10,8 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/shared/components/ui/sheet"
-import { useSidebar } from "./sidebar-context"
-import { SIDEBAR_WIDTH_MOBILE } from "./sidebar.constants"
+import { useSidebar } from "../../../context/global/providers/sidebar-context"
+import { SIDEBAR_WIDTH_MOBILE } from "../../../constants/sidebar.constant"
 
 export function Sidebar({
   side = "left",

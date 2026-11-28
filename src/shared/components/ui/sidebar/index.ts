@@ -1,5 +1,5 @@
-export { useSidebar } from "./sidebar-context"
-export { SidebarProvider } from "./sidebar-provider"
+export { useSidebar } from "../../../context/global/providers/sidebar-context"
+export { SidebarProvider } from "../../../context/global/providers/sidebar-provider"
 export { Sidebar } from "./sidebar"
 export { SidebarTrigger } from "./sidebar-trigger"
 export { SidebarRail } from "./sidebar-rail"
