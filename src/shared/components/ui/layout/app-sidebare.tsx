@@ -52,13 +52,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
   return (
     <Sidebar className="border-r-0">
       <SidebarHeader className="gap-2 px-10 pt-10">
-        <Image
-          src="/Logo/logo.svg"
-          alt="Elevate"
-          width={192}
-          height={40}
-          priority
-        />
+        <Image src="/Logo/logo.svg" alt="Elevate" width={140} height={40} style={{ width: "140px", height: "auto" }} />
         <p className="font-mono text-lg font-medium text-blue-600">
           <FolderCode className="mr-2 inline-block size-5" />
           Exam App

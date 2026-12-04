@@ -37,7 +37,7 @@ export function AppBreadcrumb() {
         {crumbs.map((segment, i) => {
           const isLast = i === crumbs.length - 1;
           const href =
-            segments.length === 0
+            segments.length === 0 || segments.slice(0, i + 1).join("/") === "diplomas"
               ? "/"
               : "/" + segments.slice(0, i + 1).join("/");
 
