@@ -11,7 +11,7 @@ import {
   SIDEBAR_KEYBOARD_SHORTCUT,
   SIDEBAR_WIDTH,
   SIDEBAR_WIDTH_ICON,
-} from "./sidebar.constants"
+} from "../../../constants/sidebar.constant"
 
 export function SidebarProvider({
   defaultOpen = true,

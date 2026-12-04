@@ -5,7 +5,7 @@ import { SidebarIcon } from "@phosphor-icons/react"
 import { cn } from "@/shared/lib/utils/tailwind-cn"
 
 import { Button } from "@/shared/components/ui/button"
-import { useSidebar } from "./sidebar-context"
+import { useSidebar } from "../../../context/global/providers/sidebar-context"
 
 export function SidebarTrigger({
   className,

@@ -30,4 +30,5 @@ export interface User {
     phoneVerified: boolean;
     /** The user's assigned role, controlling access permissions. */
     role: UserRole;
+    profilePhoto?: string;
 }
