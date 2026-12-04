@@ -134,7 +134,7 @@ const LoginForm = () => {
       <Button
         type="submit"
           className="w-full h-11.5 bg-blue-600 text-white text-sm font-medium mt-10"
-          disabled={isPending || (form.formState.isSubmitted || !form.formState.isValid)}
+          disabled={isPending || (form.formState.isSubmitted )}
       >
         Login
       </Button>
