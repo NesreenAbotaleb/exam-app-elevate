@@ -33,7 +33,7 @@ export function AppBreadcrumb() {
 
   return (
     <Breadcrumb>
-      <BreadcrumbList className="font-mono text-sm">
+      <BreadcrumbList className="font-mono text-sm h-12.5">
         {crumbs.map((segment, i) => {
           const isLast = i === crumbs.length - 1;
           const href =

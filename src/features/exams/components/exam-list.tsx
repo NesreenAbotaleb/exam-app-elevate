@@ -26,7 +26,7 @@ export default function ExamList({ diplomaId }: { diplomaId: string }) {
 
     return (
         <>
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 p-6">
                 {isPending
                     ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-24 rounded-none" />)
                     : data.pages.flatMap((p) => p.data).map((e) => <ExamCard key={e.id} {...e} />)}

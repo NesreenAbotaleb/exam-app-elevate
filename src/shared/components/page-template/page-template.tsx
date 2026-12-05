@@ -11,7 +11,7 @@ const PageTemplate = ({
     className = "",
 }: PageTemplateProps) => {
     return (
-        <section className="w-full h-fit flex flex-col gap-4">
+        <section className="w-full h-fit flex flex-col gap-4 p-6">
             {/* header (icon + title) */}
             <PageHeader {...Header} />
 

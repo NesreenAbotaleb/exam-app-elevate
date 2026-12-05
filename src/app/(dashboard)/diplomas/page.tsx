@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function DiplomasPage() {
     return (
-        <main className="mx-auto w-full max-w-7xl px-4 py-6">
+        <main className="w-full ">
             <PageTemplate Header={{ title: "Diplomas", icon: <GraduationCap /> }} >
             <DiplomaList />
             </PageTemplate>
