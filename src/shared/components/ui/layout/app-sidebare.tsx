@@ -6,8 +6,6 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
   GraduationCap,
-  LogOut,
-  MoreVertical,
   User,
   FolderCode,
 } from "lucide-react";
@@ -28,14 +26,12 @@ import {
   AvatarImage,
 } from "@/shared/components/ui/avatar";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/shared/components/ui/dropdown-menu";
+  UserMenu
+} from "./user-menu";
+import { cn } from "@/shared/lib/utils/tailwind-cn";
 
 const NAV_ITEMS = [
-  { title: "Diplomas", href: "/", icon: GraduationCap },
+  { title: "Diplomas", href: "/diplomas", icon: GraduationCap },
   { title: "Account Settings", href: "/account", icon: User },
 ];
 
@@ -47,20 +43,20 @@ export function AppSidebar({ user }: AppSidebarProps) {
   const pathname = usePathname();
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <Sidebar className="border-r-0">
+    <Sidebar className="border-r-0 **:data-[sidebar=sidebar]:bg-blue-50">
       <SidebarHeader className="gap-2 px-10 pt-10">
         <Image
           src="/Logo/logo.svg"
           alt="Elevate"
           width={192}
           height={40}
-          priority
+          style={{ width: "192px", height: "auto" }}
         />
-        <p className="font-mono text-lg font-medium text-blue-600">
-          <FolderCode className="mr-2 inline-block size-5" />
+        <p className="font-mono text-[20px] font-semibold  text-blue-600">
+          <FolderCode className="mr-2 inline-block size-7.5" />
           Exam App
         </p>
       </SidebarHeader>
@@ -72,11 +68,11 @@ export function AppSidebar({ user }: AppSidebarProps) {
               <SidebarMenuButton
                 isActive={isActive(href)}
                 render={<Link href={href} />}
-                className="h-12 rounded-none border border-transparent font-mono text-slate-600
+                className="h-12 rounded-none border border-transparent font-mono text-gray-500 text-[16px] font-regular
       data-[active=true]:border-blue-600 data-[active=true]:bg-blue-100
-      data-[active=true]:font-normal data-[active=true]:text-blue-600"
+      data-[active=true]:font-normal data-[active=true]:text-blue-600 p-4"
               >
-                <Icon className="size-5" />
+                <Icon className="size-6" />
                 <span>{title}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -86,41 +82,42 @@ export function AppSidebar({ user }: AppSidebarProps) {
 
       <SidebarFooter className="p-10">
         <div className="flex items-center gap-3">
-          <Avatar className="size-14 rounded-none border border-blue-600">
+          <Avatar
+            className={cn(
+              "size-14",
+              user?.profilePhoto
+                ? "rounded-none border border-blue-600"
+                : "rounded-full bg-blue-100 text-blue-600",
+            )}
+          >
             <AvatarImage
               src={user?.profilePhoto ?? undefined}
               alt={user?.firstName ?? ""}
+              className={user?.profilePhoto ? "rounded-none" : "rounded-full"}
             />
-            <AvatarFallback className="rounded-none">
+
+            <AvatarFallback
+              className={cn(
+                "font-mono text-lg font-semibold",
+                user?.profilePhoto
+                  ? "rounded-none border border-blue-600"
+                  : "rounded-full border border-blue-600 bg-blue-100 text-blue-600",
+              )}
+            >
               {user?.firstName?.[0]?.toUpperCase() ?? "U"}
             </AvatarFallback>
           </Avatar>
 
           <div className="min-w-0 flex-1 font-mono">
-            <p className="truncate text-blue-600">
+            <p className="truncate text-blue-600 font-medium text-[16px]">
               {user?.firstName ?? "Firstname"}
             </p>
-            <p className="truncate text-xs text-slate-500">
+            <p className="truncate text-xs text-gray-400 font-regular text-[14px]">
               {user?.email ?? "user-email@example.com"}
             </p>
           </div>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              aria-label="User menu"
-              className="p-1 text-slate-500"
-            >
-              <MoreVertical className="size-4" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent side="top" align="end">
-              <DropdownMenuItem
-                onClick={() => signOut({ callbackUrl: "/login" })}
-              >
-                <LogOut className="mr-2 size-4" />
-                Log out
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+        <UserMenu isAdmin={user?.role === "ADMIN"} />
         </div>
       </SidebarFooter>
     </Sidebar>
