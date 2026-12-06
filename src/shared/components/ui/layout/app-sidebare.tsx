@@ -68,7 +68,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
               <SidebarMenuButton
                 isActive={isActive(href)}
                 render={<Link href={href} />}
-                className="h-12 rounded-none border border-transparent font-mono text-gray-500 text-[16px] font-regular
+                className="h-12 rounded-none border border-transparent font-mono text-gray-500 text-[16px] font-normal
       data-[active=true]:border-blue-600 data-[active=true]:bg-blue-100
       data-[active=true]:font-normal data-[active=true]:text-blue-600 p-4"
               >
@@ -112,7 +112,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
             <p className="truncate text-blue-600 font-medium text-[16px]">
               {user?.firstName ?? "Firstname"}
             </p>
-            <p className="truncate text-xs text-gray-400 font-regular text-[14px]">
+            <p className="truncate text-xs text-gray-400 font-normal text-[14px]">
               {user?.email ?? "user-email@example.com"}
             </p>
           </div>
