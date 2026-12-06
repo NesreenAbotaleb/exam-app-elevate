@@ -6,7 +6,6 @@ import type { PageTemplateProps } from "@/shared/types/diplomas/page-template.d"
 
 const PageTemplate = ({
     Header,
-    subHeader,
     children,
     className = "",
 }: PageTemplateProps) => {
@@ -15,8 +14,6 @@ const PageTemplate = ({
             {/* header (icon + title) */}
             <PageHeader {...Header} />
 
-            {/* Optional sub-header (Questions / Answers pages) */}
-            {subHeader}
 
             {/* Page content */}
             <div className={`w-full ${className}`}>{children}</div>
