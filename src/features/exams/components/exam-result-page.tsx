@@ -34,7 +34,7 @@ const ExamResultPage = () => {
                     <ResultReview analytics={analytics} />
                 </div>
 
-                <ResultActions slug={slug} />
+                <ResultActions slug={slug} id={result.submission.examId} />
             </div>
         </PageTemplate>
     );
