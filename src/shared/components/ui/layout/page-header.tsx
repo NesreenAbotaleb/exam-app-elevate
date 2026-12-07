@@ -14,9 +14,9 @@ function PageHeader({ icon, title, backButton }: PageHeaderProps) {
           type="button"
           onClick={() => router.back()}
           aria-label="Go back"
-          className="h-full w-fit cursor-pointer border border-blue-600 py-5 text-blue-600 transition-colors hover:bg-blue-50"
+          className="h-full w-9.5 cursor-pointer border border-blue-600 py-5 text-blue-600 transition-colors hover:bg-blue-50"
         >
-          <ChevronLeft className="size-6" />
+          <ChevronLeft className="size-6 m-auto" />
         </button>
       )}
 

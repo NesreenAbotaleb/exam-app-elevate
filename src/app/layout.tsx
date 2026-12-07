@@ -38,7 +38,7 @@ export default function RootLayout({
         "font-inter",
       )}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col w-full m-auto">
         <Providers>{children}</Providers>
       </body>
     </html>

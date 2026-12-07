@@ -1,7 +1,16 @@
+// next.config.ts
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  reactCompiler: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "exam-app.elevate-bootcamp.cloud",
+        pathname: "/storage/**",
+      },
+    ],
+  },
   async redirects() {
     return [
       {

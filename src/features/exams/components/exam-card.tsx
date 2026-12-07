@@ -1,14 +1,16 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, CircleHelp, Timer } from "lucide-react";
 import { cn } from "@/shared/lib/utils/tailwind-cn";
 import type { Exam } from "./../api/get-exams";
+import { startExam } from "../actions/start-exam.action";
+import { useParams } from "next/navigation";
 
 export const ExamCard = ({ id, title, description, image, questionsCount, duration }: Exam) => {
     const [expanded, setExpanded] = useState(false);
     const isLong = description.length > 220;
+      const { slug } = useParams<{ slug: string }>();
 
     return (
         <article className="group relative flex gap-4 border border-transparent bg-blue-50 p-3 hover:border-dashed hover:border-blue-300">
@@ -38,12 +40,14 @@ export const ExamCard = ({ id, title, description, image, questionsCount, durati
                     )}
                 </p>
 
-                <Link
-                    href={`/exams/${id}`}
-                    className="absolute bottom-2 inset-e-3 hidden items-center gap-2 bg-blue-600 px-4 py-1.5 font-mono text-xs text-white group-hover:flex"
+               <form action={startExam.bind(null, slug, id)}>
+                <button
+                    type="submit"
+                    className="absolute bottom-2 inset-e-3 hidden items-center gap-2 bg-blue-600 px-4 py-1.5 font-mono text-xs text-white group-hover:flex group-focus-within:flex"
                 >
                     START <ArrowRight className="size-3.5" />
-                </Link>
+                </button>
+            </form>
             </div>
         </article>
     );
