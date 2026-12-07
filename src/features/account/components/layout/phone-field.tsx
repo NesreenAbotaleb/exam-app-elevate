@@ -4,7 +4,11 @@ import { Controller, useFormContext } from "react-hook-form";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/shared/components/ui/select";
 import { COUNTRY_CODES } from "./../../constants/account.const";
 import type { ProfileFormValues } from "./../../types/account";
@@ -26,7 +30,10 @@ export default function PhoneField() {
           name="countryCode"
           render={({ field }) => (
             <Select value={field.value} onValueChange={field.onChange}>
-              <SelectTrigger className="w-36" aria-label="Country code">
+              <SelectTrigger
+                className="w-36 text-base data-[size=default]:h-11"
+                aria-label="Country code"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -47,6 +54,7 @@ export default function PhoneField() {
               {...field}
               id="phone"
               inputMode="tel"
+              className="h-11 text-base md:text-base"
               aria-invalid={!!errors.phone}
             />
           )}

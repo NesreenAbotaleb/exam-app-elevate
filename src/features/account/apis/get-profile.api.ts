@@ -5,9 +5,9 @@ import { getToken } from "next-auth/jwt";
 import type { GetProfileResponse } from "./../types/account.d";
 
 export async function getProfile(): Promise<GetProfileResponse> {
-
-    const jwt = await getToken({ req: { cookies: await cookies(), headers: {} } as never });
-
+  const jwt = await getToken({
+    req: { cookies: await cookies(), headers: {} } as never,
+  });
 
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/profile`, {
     method: "GET",

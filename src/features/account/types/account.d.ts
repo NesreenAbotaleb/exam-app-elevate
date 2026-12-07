@@ -41,3 +41,54 @@ export interface ApiUser {
 export interface GetProfileResponse {
   user: ApiUser;
 }
+
+export type ActionResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; message: string };
+
+export interface UpdateProfilePayload {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  profilePhoto?: string;
+}
+export type UpdateProfileResponse = GetProfileResponse;
+
+export interface RequestEmailChangePayload {
+  newEmail: string;
+}
+export interface RequestEmailChangeResponse {
+  message: string;
+  code?: string; // dev-only, never show or use it
+}
+
+export interface VerifyEmailChangePayload {
+  code: string;
+}
+export interface VerifyEmailChangeResponse {
+  message: string;
+}
+
+export type EmailChangeStep = 1 | 2;
+
+export interface ChangeEmailDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  currentEmail: string;
+}
+
+export interface ChangeEmailStepProps {
+  currentEmail: string;
+  defaultEmail: string;
+  onSuccess: (email: string) => void;
+}
+
+export interface VerifyOtpStepProps {
+  email: string;
+  onEdit: () => void;
+  onSuccess: () => void;
+}
+
+export type DeleteAccountResponse = {
+  message: string;
+};

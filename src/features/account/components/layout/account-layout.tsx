@@ -11,18 +11,17 @@ export default function AccountLayout({ user }: { user: AccountUser }) {
     <Tabs
       defaultValue="profile"
       orientation="vertical"
-      className="flex flex-col gap-4 md:flex-row"
+      className="h-full gap-4 max-md:flex-col"
     >
       <AccountTabsList />
 
-      <div className="flex-1 bg-white p-4">
-        <TabsContent value="profile" className="mt-0">
-          <ProfileForm user={user} />
-        </TabsContent>
-        <TabsContent value="password" className="mt-0">
-          <ChangePasswordForm />
-        </TabsContent>
-      </div>
+      <TabsContent value="profile" className="bg-white p-4">
+        <ProfileForm user={user} />
+      </TabsContent>
+
+      <TabsContent value="password" className="bg-white p-4">
+        {/* change password form */}
+      </TabsContent>
     </Tabs>
   );
 }

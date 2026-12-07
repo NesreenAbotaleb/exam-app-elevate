@@ -1,14 +1,17 @@
+// src/features/account/components/layout/email-field.tsx
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import { Pencil } from "lucide-react";
 import { Controller, useFormContext } from "react-hook-form";
 import { Field, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
-import type { ProfileFormValues } from "./../../types/account";
+import ChangeEmailDialog from "./../change-email-dialog";
+import type { ProfileFormValues } from "./../../types/account.d";
 
 export default function EmailField() {
   const { control } = useFormContext<ProfileFormValues>();
+  const [open, setOpen] = useState(false);
 
   return (
     <Controller
@@ -18,14 +21,23 @@ export default function EmailField() {
         <Field>
           <div className="flex items-center justify-between">
             <FieldLabel htmlFor="email">Email</FieldLabel>
-            <Link
-              href="/account/change-email"
+
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
               className="flex items-center gap-1 text-xs text-blue-600"
             >
               <Pencil className="size-3" /> Change
-            </Link>
+            </button>
           </div>
+
           <Input {...field} id="email" type="email" readOnly />
+
+          <ChangeEmailDialog
+            open={open}
+            onOpenChange={setOpen}
+            currentEmail={field.value}
+          />
         </Field>
       )}
     />
